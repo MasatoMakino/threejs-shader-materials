@@ -66,3 +66,15 @@ typings/
 docs
 lib/**/*
 esm/**/*
+
+# AI agent harness files
+**/.claude/**/*.local.*
+CLAUDE.local.md
+.claude/worktrees/
+**/.devin/**/*.local.*
+AGENTS.local.md
+**/.qwen/**/*.local.*
+AGENTS.override.md
+.aider.chat.history.md
+.aider.input.history
+.aider.llm.history
