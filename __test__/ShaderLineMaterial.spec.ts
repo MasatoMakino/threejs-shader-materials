@@ -4,12 +4,6 @@ import { ShaderLineMaterial } from "../src/index.js";
 import { initScene } from "./Common.js";
 
 describe("ShaderLineMaterial", () => {
-  it("should be able to create a material instance", () => {
-    const material = new ShaderLineMaterial(null, null);
-    expect(material).toBeInstanceOf(ShaderLineMaterial);
-    expect(material).toBeTruthy();
-  });
-
   it("should handle glsl inclusion and render correctly", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 

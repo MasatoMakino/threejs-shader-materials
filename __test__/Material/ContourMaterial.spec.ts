@@ -5,10 +5,8 @@ import { testRendering } from "../Common.js";
 import { TestImage } from "../TestImage.js";
 
 describe("ContourMaterial", () => {
-  it("should be able to create a material instance", () => {
+  it("should discard transparent pixels by default", () => {
     const material = new ContourMaterial();
-    expect(material).toBeInstanceOf(ContourMaterial);
-    expect(material).toBeTruthy();
     expect(material.alphaTest).toBe(0.5);
   });
 

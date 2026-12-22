@@ -9,11 +9,6 @@ describe("SpriteCloudMaterial", () => {
     material = new SpriteCloudMaterial();
   });
 
-  it("should be able to create a material instance", () => {
-    expect(material).toBeInstanceOf(SpriteCloudMaterial);
-    expect(material).toBeTruthy();
-  });
-
   it("should handle glsl inclusion and render correctly", () => {
     testRendering(material);
   });
