@@ -37,10 +37,6 @@ const mesh = new Mesh(geo, mat);
 scene.add(mesh);
 ```
 
-## API documents
-
-[API documents](https://masatomakino.github.io/threejs-shader-materials/api/)
-
 ## License
 
 [MIT licensed](LICENSE).

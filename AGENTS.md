@@ -14,5 +14,5 @@ devcontainer exec --workspace-folder . pnpm test
 devcontainer exec --workspace-folder . pnpm run build
 ```
 
-- `pnpm run build` compiles the TypeScript sources, the demo pages, and the API documents
+- `pnpm run build` compiles the TypeScript sources and the demo pages
 - To serve the demo pages, run `devcontainer exec --workspace-folder . pnpm run server`. The server listens on container port 3456. `docker port <container> 3456` prints the host port

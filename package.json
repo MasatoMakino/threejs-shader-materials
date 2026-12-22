@@ -35,7 +35,6 @@
     "lil-gui": "^0.20.0",
     "prettier": "^3.3.3",
     "three": "^0.178.0",
-    "typedoc": "^0.28.0",
     "typescript": "^5.5.4",
     "vitest": "^5.1.2",
     "webdriverio": "^9.33.1"
@@ -45,10 +44,9 @@
     "test:watch": "vitest",
     "test:coverage": "vitest --coverage --run",
     "start:dev": "pnpm run server & pnpm run watch:tsc",
-    "build": "pnpm run buildTS && pnpm run demo && pnpm run typedocs",
+    "build": "pnpm run buildTS && pnpm run demo",
     "demo": "demo-showcase build --distDir ./docs/demo",
     "buildTS": "tsc",
-    "typedocs": "typedoc --out ./docs/api src/index.ts",
     "server": "demo-showcase dev --host 0.0.0.0 --port 3456",
     "watch:tsc": "tsc -W",
     "pre-commit": "prettier --write --ignore-unknown"
