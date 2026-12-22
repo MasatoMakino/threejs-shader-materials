@@ -12,6 +12,7 @@ import {
   SphereGeometry,
   TextureLoader,
 } from "three";
+import landmaskUrl from "./textures/landmask.png";
 
 export class Study {
   constructor() {
@@ -52,7 +53,7 @@ export class Study {
     mat.amp = 1.35;
 
     const loader = new TextureLoader();
-    mat.map = loader.load("./textures/landmask.png");
+    mat.map = loader.load(landmaskUrl);
 
     const mesh = new Mesh(geo, mat);
     scene.add(mesh);
