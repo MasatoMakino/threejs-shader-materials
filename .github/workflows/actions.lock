@@ -10,7 +10,7 @@ workflows:
     '.github/workflows/gh-pages.yml':
         - 'actions/checkout@v5.0.0'
         - 'actions/setup-node@v5.0.0'
-        - 'peaceiris/actions-gh-pages@v4.0.0'
+        - 'peaceiris/actions-gh-pages@v4.1.0'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/npm_publish.yml':
         - 'actions/checkout@v7.0.1'
@@ -59,9 +59,9 @@ dependencies:
         commit: 'sha1-89a39a4e59826350b863aa6b6252a07ad50cf83e'
         owner_id: 9919
         repo_id: 259445878
-    'peaceiris/actions-gh-pages@v4.0.0':
-        ref: 'v4.0.0'
-        commit: 'sha1-4f9cc6602d3f66b9c108549d475ec49e8ef4d45e'
+    'peaceiris/actions-gh-pages@v4.1.0':
+        ref: 'v4.1.0'
+        commit: 'sha1-84c30a85c19949d7eee79c4ff27748b70285e453'
         owner_id: 30958501
         repo_id: 187915200
     'pnpm/action-setup@v6.1.1':
