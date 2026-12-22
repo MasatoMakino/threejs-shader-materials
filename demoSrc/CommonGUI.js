@@ -1,5 +1,6 @@
 import { Directions } from "../esm/index.js";
 import { TextureLoader } from "three";
+import landmaskUrl from "./textures/landmask.png";
 
 export class CommonGUI {
   static initColorGUI(folder, mat, propName = "color") {
@@ -64,7 +65,7 @@ export class CommonGUI {
     folder
       .add(prop, "mask", {
         none: "",
-        earth: "./textures/landmask.png",
+        earth: landmaskUrl,
       })
       .onChange((val) => {
         if (val === "") {
@@ -77,7 +78,7 @@ export class CommonGUI {
     folder
       .add(prop, "alphaMap", {
         none: "",
-        earth: "./textures/landmask.png",
+        earth: landmaskUrl,
       })
       .onChange((val) => {
         if (val === "") {

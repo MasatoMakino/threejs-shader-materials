@@ -12,6 +12,7 @@ import {
   PointLightHelper,
   TextureLoader,
 } from "three";
+import waterNormalsUrl from "./textures/waternormals.jpg";
 
 export class Study {
   constructor() {
@@ -53,7 +54,7 @@ export class Study {
     mat.transparent = true;
 
     const loader = new TextureLoader();
-    mat.alphaMap = loader.load("./textures/waternormals.jpg");
+    mat.alphaMap = loader.load(waterNormalsUrl);
 
     const mesh = new Mesh(geo, mat);
     scene.add(mesh);

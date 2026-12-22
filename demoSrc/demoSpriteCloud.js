@@ -4,6 +4,7 @@ import { CommonGUI } from "./CommonGUI.js";
 import { RAFTicker } from "@masatomakino/raf-ticker";
 import GUI from "lil-gui";
 import { Color, Fog, Sprite, TextureLoader } from "three";
+import cloudUrl from "./textures/cloud.png";
 
 export class Study {
   constructor() {
@@ -34,7 +35,7 @@ export class Study {
     });
     mat.color = new Color(0xdddddd);
     const loader = new TextureLoader();
-    mat.map = loader.load("./textures/cloud.png");
+    mat.map = loader.load(cloudUrl);
     mat.skyColor = new Color(0x99aabb);
     mat.rimColor = new Color(0xffffff);
 

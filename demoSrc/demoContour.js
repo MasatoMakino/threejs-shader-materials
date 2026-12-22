@@ -9,6 +9,7 @@ import {
   PointLightHelper,
   TorusGeometry,
 } from "three";
+import contourGlowUrl from "./textures/contour_glow.png";
 
 export class StudyContourMap {
   constructor() {
@@ -41,7 +42,7 @@ export class StudyContourMap {
       opacity: 0.75,
       fog: scene.fog !== undefined,
     });
-    mat.loadMap("./textures/contour_glow.png", geo);
+    mat.loadMap(contourGlowUrl, geo);
     mat.startGlow();
     mat.emissive = new Color(0xffff00);
 
