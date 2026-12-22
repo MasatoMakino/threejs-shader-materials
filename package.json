@@ -35,7 +35,7 @@
     "lil-gui": "^0.20.0",
     "prettier": "^3.3.3",
     "three": "^0.178.0",
-    "typescript": "^5.5.4",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "webdriverio": "^9.33.1"
   },
