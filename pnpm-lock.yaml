@@ -2972,8 +2972,8 @@ packages:
   undici-types@5.26.5:
     resolution: {integrity: sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==}
 
-  undici@6.21.3:
-    resolution: {integrity: sha512-gBLkYIlEnSp8pFbT64yFgGE6UIB9tAkhukC23PmMDCe5Nd+cRqKxSjw5y54MK2AZMgZfJWMaNE4nYUHgi1XEOw==}
+  undici@6.29.2:
+    resolution: {integrity: sha512-C+UmjyhIX6k9Mtr3VtxoPU6FmxV44MSEX/y/TSJG67OkAAYdrCUyBf9V9WGGejinKm/x3vj9CYCTmF5NV0cq2w==}
     engines: {node: '>=18.17'}
 
   unicode-canonical-property-names-ecmascript@2.0.0:
@@ -4788,7 +4788,7 @@ snapshots:
       parse5: 7.1.2
       parse5-htmlparser2-tree-adapter: 7.0.0
       parse5-parser-stream: 7.1.2
-      undici: 6.21.3
+      undici: 6.29.2
       whatwg-mimetype: 4.0.0
 
   chokidar@3.5.3:
@@ -6226,7 +6226,7 @@ snapshots:
 
   undici-types@5.26.5: {}
 
-  undici@6.21.3: {}
+  undici@6.29.2: {}
 
   unicode-canonical-property-names-ecmascript@2.0.0: {}
 
@@ -6366,7 +6366,7 @@ snapshots:
       '@wdio/utils': 9.18.0(supports-color@8.1.1)
       deepmerge-ts: 7.1.5
       https-proxy-agent: 7.0.6(supports-color@8.1.1)
-      undici: 6.21.3
+      undici: 6.29.2
       ws: 8.18.2
     transitivePeerDependencies:
       - bare-buffer
