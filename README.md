@@ -1,11 +1,11 @@
 # threejs-shader-materials
 
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![npm version](https://img.shields.io/npm/v/@masatomakino/threejs-shader-materials.svg)](https://www.npmjs.com/package/@masatomakino/threejs-shader-materials)
 [![buildTest](https://github.com/MasatoMakino/threejs-shader-materials/actions/workflows/buildTest.yml/badge.svg?branch=main)](https://github.com/MasatoMakino/threejs-shader-materials/actions/workflows/buildTest.yml)
+[![GitHub repository](https://img.shields.io/badge/GitHub-repository-181717.svg?logo=github)](https://github.com/MasatoMakino/threejs-shader-materials)
 
 > Collection of shader materials for three.js
-
-[![ReadMe Card](https://github-readme-stats.vercel.app/api/pin/?username=MasatoMakino&repo=threejs-shader-materials)](https://github.com/MasatoMakino/threejs-shader-materials)
 
 ## Demo
 
