@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+FROM node:25-bookworm-slim@sha256:81db02c4b671288a03915da9534dbd54f96d0e7c24d80ccc54f5b36b2e684370
 
 ENV DEBIAN_FRONTEND=noninteractive
 # The Debian packages pair chromium-driver with chromium, so tests need no driver download.
