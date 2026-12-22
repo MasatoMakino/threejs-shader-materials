@@ -17,7 +17,7 @@ jobs:
         node-version: [24.x, 26.x]
         
     steps:
-      - uses: actions/checkout@v5.0.0
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@v6.1.1
