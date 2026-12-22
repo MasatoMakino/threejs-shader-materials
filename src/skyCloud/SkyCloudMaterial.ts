@@ -2,7 +2,10 @@ import { ShaderPhongMaterial } from "../ShaderPhongMaterial.js";
 import { vertex } from "../ShaderPhongMaterial.glsl.js";
 import { AnimationChunk, IAnimatable } from "../chunk/index.js";
 import { fragment } from "./SkyCloudMaterial.glsl.js";
-import { RAFTicker } from "@masatomakino/raf-ticker";
+import {
+  RAFTicker,
+  type RAFTickerEventContext,
+} from "@masatomakino/raf-ticker";
 import { Color, ShaderMaterialParameters, UniformsUtils } from "three";
 
 export class SkyCloudMaterial
@@ -110,7 +113,7 @@ export class SkyCloudMaterial
   /*
    * IAnimatable implements
    */
-  private animationListener = (e) => {
+  private animationListener = (e: RAFTickerEventContext) => {
     this.addTime(e.delta / 1000);
   };
 

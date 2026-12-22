@@ -1,6 +1,9 @@
 import { AnimationChunk, IAnimatable, ShaderPhongMaterial } from "../index.js";
 import { fragment } from "./SwirlMaterial.glsl.js";
-import { RAFTicker } from "@masatomakino/raf-ticker";
+import {
+  RAFTicker,
+  type RAFTickerEventContext,
+} from "@masatomakino/raf-ticker";
 import {
   RepeatWrapping,
   ShaderMaterialParameters,
@@ -106,7 +109,7 @@ export class SwirlMaterial extends ShaderPhongMaterial implements IAnimatable {
   /*
    * IAnimatable implements
    */
-  private animationListener = (e) => {
+  private animationListener = (e: RAFTickerEventContext) => {
     this.addTime(e.delta / 1000);
   };
 

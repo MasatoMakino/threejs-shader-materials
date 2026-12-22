@@ -2,6 +2,7 @@
   "compilerOptions": {
     /* Basic Options */
     "target": "ES2021",
+    "strict": true,
     "module": "ES2022",
     "lib": ["ES2021", "DOM"],
     "declaration": true /* Generates corresponding '.d.ts' file. */,
@@ -11,7 +12,7 @@
 
     /* Module Resolution Options */
     "moduleResolution": "Bundler",
-    "esModuleInterop": true,
+    "esModuleInterop": true
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "**/*.spec.ts"]

@@ -7,7 +7,10 @@ import {
   ReversibleChunk,
   WavyAnimationChunk,
 } from "./chunk/index.js";
-import { RAFTicker } from "@masatomakino/raf-ticker";
+import {
+  RAFTicker,
+  type RAFTickerEventContext,
+} from "@masatomakino/raf-ticker";
 import { ShaderMaterialParameters, UniformsUtils } from "three";
 
 /**
@@ -17,8 +20,8 @@ export abstract class WavyGridMaterial
   extends GridMaterial
   implements IWavyAnimatable
 {
-  protected animationID: number;
-  protected lastAnimatedTimestamp: number;
+  protected animationID?: number;
+  protected lastAnimatedTimestamp?: number;
 
   addTime(delta: number): void {
     AnimationChunk.addTime(this, delta);
@@ -115,7 +118,7 @@ export abstract class WavyGridMaterial
   /*
    * IAnimatable implements
    */
-  private animationListener = (e) => {
+  private animationListener = (e: RAFTickerEventContext) => {
     this.addTime(e.delta / 1000);
   };
 
