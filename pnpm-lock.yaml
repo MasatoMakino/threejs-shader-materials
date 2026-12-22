@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       '@masatomakino/raf-ticker':
-        specifier: 0.5.3 - 0.6.x
-        version: 0.6.4
+        specifier: 0.5.3 - 0.7.x
+        version: 0.7.0
     devDependencies:
       '@masatomakino/demo-showcase':
         specifier: ^0.1.4
@@ -305,8 +305,8 @@ packages:
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@masatomakino/raf-ticker@0.6.4':
-    resolution: {integrity: sha512-D5vGV0rb6ZK7AHO0YK8shZMANKOVZdUeYiH1SIzQXR0KCrvOrajkf40nFpxgaHKJifEwGRbF0pB35vk5MdU4zw==}
+  '@masatomakino/raf-ticker@0.7.0':
+    resolution: {integrity: sha512-AiOMQbeKc68GnOU3D7AYt7I9PSXo7+Y2wuZ9Kh2/anVcriAwKUDPPly3G5BowNO7pUXIvHG6zQ6RcDHtI7dzPQ==}
 
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
@@ -2090,7 +2090,7 @@ snapshots:
       - tsx
       - yaml
 
-  '@masatomakino/raf-ticker@0.6.4':
+  '@masatomakino/raf-ticker@0.7.0':
     dependencies:
       eventemitter3: 5.0.4
 

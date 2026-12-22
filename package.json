@@ -23,7 +23,7 @@
   "author": "MasatoMakino <unagiinu.g@gmail.com>",
   "license": "MIT",
   "peerDependencies": {
-    "@masatomakino/raf-ticker": "0.5.3 - 0.6.x",
+    "@masatomakino/raf-ticker": "0.5.3 - 0.7.x",
     "three": "0.168.0 - 0.187.x"
   },
   "devDependencies": {
