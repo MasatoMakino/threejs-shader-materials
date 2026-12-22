@@ -4,11 +4,11 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/buildTest.yml':
-        - 'actions/checkout@v5.0.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v5.0.0'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/gh-pages.yml':
-        - 'actions/checkout@v5.1.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/deploy-pages@v4.0.5'
         - 'actions/setup-node@v6.5.0'
         - 'actions/upload-pages-artifact@v4.0.0'
@@ -20,21 +20,11 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/verify-lockfile.yml':
-        - 'actions/checkout@v5.0.0'
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/zizmor.yml':
         - 'actions/checkout@v7.0.1'
         - 'zizmorcore/zizmor-action@v0.5.2'
 dependencies:
-    'actions/checkout@v5.0.0':
-        ref: 'v5.0.0'
-        commit: 'sha1-08c6903cd8c0fde910a37f88322edcfb5dd907a8'
-        owner_id: 44036562
-        repo_id: 197814629
-    'actions/checkout@v5.1.0':
-        ref: 'v5.1.0'
-        commit: 'sha1-fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
-        owner_id: 44036562
-        repo_id: 197814629
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
