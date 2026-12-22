@@ -9,17 +9,17 @@ import {
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 interface FaceNormalInfo {
-  a?: number;
-  b?: number;
-  c?: number;
-  normal?: Vector3;
+  a: number;
+  b: number;
+  c: number;
+  normal: Vector3;
 }
 
 interface EdgeData {
   index1: number;
   index2: number;
   face1: number;
-  face2?: number;
+  face2: number | null;
 }
 
 /**
@@ -31,7 +31,7 @@ interface EdgeData {
  * 2. 複数のジオメトリをマージした場合、描画が正常に行われない。
  */
 export class RimEdgesGeometry extends BufferGeometry {
-  constructor(geometry: BufferGeometry = null, thresholdAngle: number = 1) {
+  constructor(geometry: BufferGeometry, thresholdAngle: number = 1) {
     super();
 
     // buffer
@@ -49,7 +49,7 @@ export class RimEdgesGeometry extends BufferGeometry {
     );
     const faceNormalInfos: FaceNormalInfo[] =
       RimEdgesGeometry.getFaceNormalInfo(geometry2);
-    const edgeData: Map<string, EdgeData> =
+    const edgeData: Record<string, EdgeData> =
       RimEdgesGeometry.extractEdgeDataMap(faceNormalInfos);
 
     // generate vertices
@@ -165,7 +165,8 @@ export class RimEdgesGeometry extends BufferGeometry {
    * @private
    */
   private static getFaceNormalInfo(geometry: BufferGeometry): FaceNormalInfo[] {
-    const index = geometry.index;
+    // mergeVertices always returns an indexed geometry.
+    const index = geometry.index!;
     const faceCount = index.count / 3;
     const sourceVertices = geometry.attributes.position as BufferAttribute;
 
@@ -198,9 +199,9 @@ export class RimEdgesGeometry extends BufferGeometry {
 
   private static extractEdgeDataMap(
     faceNormalInfos: FaceNormalInfo[],
-  ): Map<string, EdgeData> {
-    const keys = ["a", "b", "c"];
-    const edgeData: Map<string, EdgeData> = new Map<string, EdgeData>();
+  ): Record<string, EdgeData> {
+    const keys = ["a", "b", "c"] as const;
+    const edgeData: Record<string, EdgeData> = {};
 
     for (let i = 0; i < faceNormalInfos.length; i++) {
       const faceNormalInfo = faceNormalInfos[i];

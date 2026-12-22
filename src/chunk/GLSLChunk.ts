@@ -31,8 +31,9 @@ export abstract class GLSLChunk {
    * ShaderChunkにGLSLコードを登録する。
    */
   public static registerChunk(): void {
-    if (ShaderChunk && ShaderChunk[this.getChunkName()] == null) {
-      ShaderChunk[this.getChunkName()] = this.getChunk();
+    const chunks = ShaderChunk as Record<string, string>;
+    if (chunks && chunks[this.getChunkName()] == null) {
+      chunks[this.getChunkName()] = this.getChunk();
     }
   }
 

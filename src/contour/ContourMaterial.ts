@@ -26,10 +26,11 @@ export class ContourMaterial extends ShaderPhongMaterial {
     });
 
     geo.computeBoundingBox();
-    this.uniforms.top.value = geo.boundingBox.max.y;
-    this.uniforms.bottom.value = geo.boundingBox.min.y;
+    const box = geo.boundingBox!;
+    this.uniforms.top.value = box.max.y;
+    this.uniforms.bottom.value = box.min.y;
   }
-  private _map: Texture;
+  private _map!: Texture;
 
   constructor(parameters?: ShaderMaterialParameters) {
     super(vertex, fragment, parameters);
@@ -53,14 +54,10 @@ export class ContourMaterial extends ShaderPhongMaterial {
   protected initDefaultSetting(parameters?: ShaderMaterialParameters): void {
     super.initDefaultSetting(parameters);
 
-    if (this.transparent && parameters.alphaTest == null) {
+    if (this.transparent && parameters?.alphaTest == null) {
       this.alphaTest = 0.5;
     }
 
-    if (parameters.side == null) {
-      this.side = DoubleSide;
-    } else {
-      this.side = parameters.side;
-    }
+    this.side = parameters?.side ?? DoubleSide;
   }
 }

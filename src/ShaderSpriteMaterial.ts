@@ -16,7 +16,7 @@ export class ShaderSpriteMaterial extends ShaderMaterial {
    * @remarks This is a _constant_ value
    * @defaultValue `true`
    */
-  readonly isSpriteMaterial: true;
+  readonly isSpriteMaterial!: true;
 
   /**
    * @default true
