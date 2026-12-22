@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     strategy:
       matrix:
@@ -16,14 +18,17 @@ jobs:
         
     steps:
       - uses: actions/checkout@v5.0.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6.1.1
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v5.0.0
         with:
           node-version: ${{ matrix.node-version }}
-          cache: "npm"
+          cache: "pnpm"
       - run: sudo apt-get update
       - name: Install dependencies for headless-gl
         run: sudo apt-get install -y build-essential libxi-dev libglu1-mesa-dev libglew-dev pkg-config
-      - run: npm ci
-      - run: npm run buildTS
-      - run: xvfb-run --auto-servernum npx vitest --run
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run buildTS
+      - run: xvfb-run --auto-servernum pnpm exec vitest --run

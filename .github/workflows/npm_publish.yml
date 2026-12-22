@@ -11,16 +11,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5.0.0
+        with:
+          persist-credentials: false
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
       - name: Use Node.js
         uses: actions/setup-node@v5.0.0
         with:
           node-version: "20"
-          cache: "npm"
           registry-url: "https://registry.npmjs.org"
       - name: Upgrade npm to latest
         run: npm install -g npm@latest
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
       - name: build binary
-        run: npm run buildTS
+        run: pnpm run buildTS
       - name: Publish package on NPM 📦
         run: npm publish --access public
