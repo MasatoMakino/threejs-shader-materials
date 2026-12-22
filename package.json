@@ -27,15 +27,12 @@
   },
   "devDependencies": {
     "@masatomakino/gulptask-demo-page": "^0.10.0",
-    "@masatomakino/release-helper": "^0.2.0",
     "@trivago/prettier-plugin-sort-imports": "^5.2.0",
     "@types/three": "^0.178.0",
     "@vitest/browser": "*",
     "@vitest/coverage-istanbul": "^3.0.2",
     "browser-sync": "^3.0.2",
-    "husky": "^9.1.5",
     "lil-gui": "^0.20.0",
-    "lint-staged": "^16.1.0",
     "prettier": "^3.3.3",
     "three": "^0.178.0",
     "typedoc": "^0.28.0",
@@ -46,21 +43,16 @@
     "test": "vitest --run",
     "test:watch": "vitest",
     "test:coverage": "vitest --coverage --run",
-    "coverage:watch": "npx browser-sync ./coverage/lcov-report -w",
+    "coverage:watch": "npx browser-sync ./coverage/lcov-report -w --port 3456 --no-open",
     "start:dev": "npm run server & npm run watch:tsc & npm run watch:demo",
     "build": "npm run buildTS && npm run demo && npm run typedocs",
     "demo": "npx @masatomakino/gulptask-demo-page",
     "buildTS": "tsc",
     "typedocs": "npx typedoc --out ./docs/api src/index.ts",
-    "server": "npx browser-sync ./docs/demo -w",
+    "server": "npx browser-sync ./docs/demo -w --port 3456 --no-open",
     "watch:demo": "npm run demo -- -W",
     "watch:tsc": "tsc -W",
-    "prepare": "husky",
-    "preversion": "npx @masatomakino/release-helper preversion",
-    "postversion": "npx @masatomakino/release-helper postversion"
-  },
-  "lint-staged": {
-    "*.{js,ts,css,md}": "prettier --write"
+    "pre-commit": "prettier --write --ignore-unknown"
   },
   "main": "index.js",
   "directories": {
