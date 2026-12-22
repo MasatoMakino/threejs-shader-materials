@@ -6,13 +6,16 @@ workflows:
     '.github/workflows/buildTest.yml':
         - 'actions/checkout@v5.0.0'
         - 'actions/setup-node@v5.0.0'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/gh-pages.yml':
         - 'actions/checkout@v5.0.0'
         - 'actions/setup-node@v5.0.0'
         - 'peaceiris/actions-gh-pages@v4.0.0'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/npm_publish.yml':
         - 'actions/checkout@v5.0.0'
         - 'actions/setup-node@v5.0.0'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v5.0.0'
 dependencies:
@@ -31,3 +34,8 @@ dependencies:
         commit: 'sha1-4f9cc6602d3f66b9c108549d475ec49e8ef4d45e'
         owner_id: 30958501
         repo_id: 187915200
+    'pnpm/action-setup@v6.1.1':
+        ref: 'v6.1.1'
+        commit: 'sha1-73e46992e05b19abd31f2f3c20e0e7370d762115'
+        owner_id: 21320719
+        repo_id: 262289747
