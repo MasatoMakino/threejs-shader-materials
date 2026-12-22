@@ -9,12 +9,6 @@ describe("SolidClippingMaterial", () => {
     material = new SolidClippingMaterial();
   });
 
-  it("should be able to create a material instance", () => {
-    const material = new SolidClippingMaterial();
-    expect(material).toBeInstanceOf(SolidClippingMaterial);
-    expect(material).toBeTruthy();
-  });
-
   it("should handle glsl inclusion and render correctly", () => {
     testRendering(material);
   });

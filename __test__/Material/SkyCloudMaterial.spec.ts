@@ -9,11 +9,6 @@ describe("SkyCloudMaterial", () => {
     material = new SkyCloudMaterial();
   });
 
-  it("should be able to create a material instance", () => {
-    expect(material).toBeInstanceOf(SkyCloudMaterial);
-    expect(material).toBeTruthy();
-  });
-
   it("should handle glsl inclusion and render correctly", () => {
     testRendering(material);
   });

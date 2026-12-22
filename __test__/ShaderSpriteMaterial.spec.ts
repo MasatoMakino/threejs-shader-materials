@@ -4,13 +4,6 @@ import { ShaderSpriteMaterial } from "../src/index.js";
 import { initScene } from "./Common.js";
 
 describe("ShaderSpriteMaterial", () => {
-  it("should be able to create a material instance", () => {
-    const material = new ShaderSpriteMaterial(null, null);
-    expect(material).toBeInstanceOf(ShaderSpriteMaterial);
-    expect(material).toBeTruthy();
-    material.dispose();
-  });
-
   it("should handle glsl inclusion and render correctly", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 

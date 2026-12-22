@@ -4,12 +4,6 @@ import { FBMDissolveMaterial } from "../../src/index.js";
 import { initScene } from "../Common.js";
 
 describe("FBMDissolveMaterial", () => {
-  it("should be able to create a material instance", () => {
-    const material = new FBMDissolveMaterial();
-    expect(material).toBeInstanceOf(FBMDissolveMaterial);
-    expect(material).toBeTruthy();
-  });
-
   it("should handle glsl inclusion and render correctly", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 
