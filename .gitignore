@@ -17,6 +17,9 @@ lib-cov
 # Coverage directory used by tools like istanbul
 coverage
 
+# Artifacts of failed Vitest runs
+.vitest
+
 # nyc test coverage
 .nyc_output
 
