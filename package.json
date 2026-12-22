@@ -30,14 +30,14 @@
     "@masatomakino/demo-showcase": "^0.1.4",
     "@trivago/prettier-plugin-sort-imports": "^5.2.0",
     "@types/three": "^0.178.0",
-    "@vitest/browser": "*",
-    "@vitest/coverage-istanbul": "^3.0.2",
+    "@vitest/browser-webdriverio": "^5.0.0",
+    "@vitest/coverage-istanbul": "^5.1.2",
     "lil-gui": "^0.20.0",
     "prettier": "^3.3.3",
     "three": "^0.178.0",
     "typedoc": "^0.28.0",
     "typescript": "^5.5.4",
-    "vitest": "3.2.4",
+    "vitest": "^5.1.2",
     "webdriverio": "^9.33.1"
   },
   "scripts": {
