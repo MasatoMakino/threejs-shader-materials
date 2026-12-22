@@ -4,12 +4,6 @@ import { CrossGridMaterial, Directions } from "../../src/index.js";
 import { initScene } from "../Common.js";
 
 describe("CrossGridMaterial", () => {
-  it("should be able to create a material instance", () => {
-    const material = new CrossGridMaterial();
-    expect(material).toBeInstanceOf(CrossGridMaterial);
-    expect(material).toBeTruthy();
-  });
-
   it("should handle glsl inclusion and render correctly", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 

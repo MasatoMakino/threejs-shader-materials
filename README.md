@@ -1,5 +1,8 @@
 # threejs-shader-materials
 
+[![npm version](https://img.shields.io/npm/v/@masatomakino/threejs-shader-materials.svg)](https://www.npmjs.com/package/@masatomakino/threejs-shader-materials)
+[![buildTest](https://github.com/MasatoMakino/threejs-shader-materials/actions/workflows/buildTest.yml/badge.svg?branch=main)](https://github.com/MasatoMakino/threejs-shader-materials/actions/workflows/buildTest.yml)
+
 > Collection of shader materials for three.js
 
 [![ReadMe Card](https://github-readme-stats.vercel.app/api/pin/?username=MasatoMakino&repo=threejs-shader-materials)](https://github.com/MasatoMakino/threejs-shader-materials)
@@ -25,7 +28,7 @@ threejs-shader-materials is composed of ES6 modules and TypeScript d.ts files.
 At first, import classes,
 
 ```js
-import { HexGridMaterial } from "threejs-shader-materials";
+import { HexGridMaterial } from "@masatomakino/threejs-shader-materials";
 ```
 
 and set material.
@@ -36,10 +39,6 @@ const mat = new HexGridMaterial();
 const mesh = new Mesh(geo, mat);
 scene.add(mesh);
 ```
-
-## API documents
-
-[API documents](https://masatomakino.github.io/threejs-shader-materials/api/)
 
 ## License
 

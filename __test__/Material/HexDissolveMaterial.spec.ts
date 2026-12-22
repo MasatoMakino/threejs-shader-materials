@@ -9,11 +9,6 @@ describe("HexDissolveMaterial", () => {
     material = new HexDissolveMaterial();
   });
 
-  it("should be able to create a material instance", () => {
-    expect(material).toBeInstanceOf(HexDissolveMaterial);
-    expect(material).toBeTruthy();
-  });
-
   it("should handle glsl inclusion and render correctly", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 

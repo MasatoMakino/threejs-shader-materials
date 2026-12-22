@@ -4,12 +4,6 @@ import { ExpansionMaterial } from "../../src/index.js";
 import { initScene } from "../Common.js";
 
 describe("ExpansionMaterial", () => {
-  it("should be able to create a material instance", () => {
-    const material = new ExpansionMaterial();
-    expect(material).toBeInstanceOf(ExpansionMaterial);
-    expect(material).toBeTruthy();
-  });
-
   it("should handle glsl inclusion and render correctly", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 

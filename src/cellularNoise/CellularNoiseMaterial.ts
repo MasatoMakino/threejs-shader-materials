@@ -1,6 +1,9 @@
 import { AnimationChunk, IAnimatable, ShaderPhongMaterial } from "../index.js";
 import { fragment } from "./CellularNoiseMaterial.glsl.js";
-import { RAFTicker } from "@masatomakino/raf-ticker";
+import {
+  RAFTicker,
+  type RAFTickerEventContext,
+} from "@masatomakino/raf-ticker";
 import { ShaderMaterialParameters, UniformsUtils } from "three";
 
 export class CellularNoiseMaterial
@@ -66,7 +69,7 @@ export class CellularNoiseMaterial
   /*
    * IAnimatable implements
    */
-  private animationListener = (e) => {
+  private animationListener = (e: RAFTickerEventContext) => {
     this.addTime(e.delta / 1000);
   };
 

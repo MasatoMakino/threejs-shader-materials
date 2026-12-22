@@ -84,6 +84,8 @@ export class Common {
 
     const sky = new Sky();
     sky.scale.setScalar(45000);
+    // The clouds of Sky would hide the cloud materials of the demos.
+    sky.material.uniforms.cloudCoverage.value = 0;
     scene.add(sky);
 
     CommonGUI.initSkyGUI(gui, sky, sunSphere, renderer);

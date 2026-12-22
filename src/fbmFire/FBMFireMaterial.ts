@@ -7,7 +7,10 @@ import {
   TilingFBMChunk,
 } from "../chunk/index.js";
 import { fragment } from "./FBMFireMaterial.glsl.js";
-import { RAFTicker } from "@masatomakino/raf-ticker";
+import {
+  RAFTicker,
+  type RAFTickerEventContext,
+} from "@masatomakino/raf-ticker";
 import { ShaderMaterialParameters, UniformsUtils } from "three";
 
 export class FBMFireMaterial
@@ -131,7 +134,7 @@ export class FBMFireMaterial
   /*
    * IAnimatable implements
    */
-  private animationListener = (e) => {
+  private animationListener = (e: RAFTickerEventContext) => {
     this.addTime(e.delta / 1000);
   };
 

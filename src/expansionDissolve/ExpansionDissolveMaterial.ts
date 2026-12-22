@@ -6,7 +6,10 @@ import {
   TilingFBMChunk,
 } from "../index.js";
 import { vertex, fragment } from "./ExpansionDissolveMaterial.glsl.js";
-import { RAFTicker } from "@masatomakino/raf-ticker";
+import {
+  RAFTicker,
+  type RAFTickerEventContext,
+} from "@masatomakino/raf-ticker";
 import { Color, ShaderMaterialParameters, UniformsUtils } from "three";
 
 /**
@@ -127,7 +130,7 @@ export class ExpansionDissolveMaterial
   /*
    * IAnimatable implements
    */
-  private animationListener = (e) => {
+  private animationListener = (e: RAFTickerEventContext) => {
     this.addTime(e.delta / 1000);
   };
 

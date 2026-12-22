@@ -2,5 +2,4 @@ minimumReleaseAge: 10080
 trustPolicy: no-downgrade
 allowBuilds:
   edgedriver: false
-  esbuild: false
   geckodriver: false

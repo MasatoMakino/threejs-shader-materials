@@ -27,6 +27,20 @@ export const initScene = (W: number, H: number, far = 400) => {
   };
   const renderer = getRenderer();
   renderer.setSize(W, H);
+  // three.js only logs a shader that does not compile, so a render call alone
+  // cannot fail the test.
+  renderer.debug.onShaderError = (
+    gl,
+    _program,
+    vertexShader,
+    fragmentShader,
+  ) => {
+    throw new Error(
+      [vertexShader, fragmentShader]
+        .map((shader) => gl.getShaderInfoLog(shader))
+        .join("\n"),
+    );
+  };
 
   return { scene, ambientLight, camera, renderer };
 };

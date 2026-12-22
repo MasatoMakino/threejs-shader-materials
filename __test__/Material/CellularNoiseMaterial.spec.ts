@@ -4,12 +4,6 @@ import { CellularNoiseMaterial } from "../../src/index.js";
 import { initScene, testAnimateProperty } from "../Common.js";
 
 describe("CellularNoiseMaterial", () => {
-  it("should be able to create a material instance", () => {
-    const material = new CellularNoiseMaterial();
-    expect(material).toBeInstanceOf(CellularNoiseMaterial);
-    expect(material).toBeTruthy();
-  });
-
   it("should handle glsl inclusion and render correctly", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 
