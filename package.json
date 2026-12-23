@@ -1,6 +1,6 @@
 {
   "name": "@masatomakino/threejs-shader-materials",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
   "exports": {
