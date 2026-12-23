@@ -9,7 +9,7 @@ describe("RimBasicMaterial", () => {
     material = new RimBasicMaterial();
   });
 
-  it("should handle glsl inclusion and render correctly", () => {
+  it("should compile and render with WebGLRenderer", () => {
     const { scene, camera, renderer } = initScene(1, 1);
     const mesh = new Mesh(new PlaneGeometry(), material);
     scene.add(mesh);

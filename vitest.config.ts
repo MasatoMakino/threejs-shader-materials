@@ -7,6 +7,16 @@ const chromeBinary = process.env.CHROME_BIN;
 const chromedriverBinary = process.env.CHROMEDRIVER_BIN;
 
 export default defineConfig({
+  // Vite reloads the page when it finds a dependency during a test run, and the
+  // reload fails the running test.
+  optimizeDeps: {
+    include: [
+      "three",
+      "three/tsl",
+      "three/webgpu",
+      "three/examples/jsm/tsl/WebGLNodesHandler.js",
+    ],
+  },
   test: {
     browser: {
       enabled: true,

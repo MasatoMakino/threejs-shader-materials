@@ -7,8 +7,17 @@ import {
   Material,
   Mesh,
   PlaneGeometry,
+  setConsoleFunction,
 } from "three";
+import { WebGLNodesHandler } from "three/examples/jsm/tsl/WebGLNodesHandler.js";
 import { IAnimatable } from "../src";
+
+// three.js only logs an error in a TSL node, so a render call alone cannot fail
+// the test.
+setConsoleFunction((type, message, ...params) => {
+  if (type === "error") throw new Error([message, ...params].join(" "));
+  console[type](message, ...params);
+});
 
 export const initScene = (W: number, H: number, far = 400) => {
   const canvas = document.createElement("canvas");
@@ -27,6 +36,7 @@ export const initScene = (W: number, H: number, far = 400) => {
   };
   const renderer = getRenderer();
   renderer.setSize(W, H);
+  renderer.setNodesHandler(new WebGLNodesHandler());
   // three.js only logs a shader that does not compile, so a render call alone
   // cannot fail the test.
   renderer.debug.onShaderError = (

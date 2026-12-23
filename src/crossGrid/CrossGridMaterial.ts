@@ -1,7 +1,9 @@
-import { vertex } from "../ShaderPhongMaterial.glsl.js";
+import { clamp, materialOpacity, smoothstep } from "three/tsl";
+import type { MeshPhongMaterialParameters, Node } from "three/webgpu";
+import { wavyAnimation } from "../tsl/animation.js";
+import { gridMask, gridUV, reversible, squareCell } from "../tsl/grid.js";
+import { materialUniform } from "../tsl/materialInput.js";
 import { WavyGridMaterial } from "../WavyGridMaterial.js";
-import { fragment } from "./CrossGridMaterial.glsl.js";
-import { ShaderMaterialParameters, UniformsUtils } from "three";
 
 /**
  * 十字線を正方形グリッドの中心に描画するマテリアル。
@@ -11,31 +13,42 @@ export class CrossGridMaterial extends WavyGridMaterial {
    * グリッド線の太さ
    * 0.0で線なし、0.5でグリッド面なしになる。
    */
-  get gridWeight(): number {
-    return this.uniforms.gridWeight.value;
-  }
-  set gridWeight(value: number) {
-    this.uniforms.gridWeight.value = value;
-  }
+  gridWeight: number = 0.03;
+  radius: number = 0.15;
 
-  get radius(): number {
-    return this.uniforms.radius.value;
-  }
-  set radius(value: number) {
-    this.uniforms.radius.value = value;
-  }
+  constructor(parameters?: MeshPhongMaterialParameters) {
+    super(parameters);
 
-  constructor(parameters?: ShaderMaterialParameters) {
-    super(vertex, fragment, parameters);
-  }
+    const { local, id } = squareCell(gridUV());
+    const weight = clamp(
+      materialUniform("gridWeight", "float"),
+      0.0,
+      1.0,
+    ).toVar();
+    const margin = clamp(weight.mul(0.33), 0.0, 0.05).toVar();
 
-  protected initUniforms(): void {
-    this.uniforms = UniformsUtils.merge([
-      WavyGridMaterial.getBasicUniforms(),
-      {
-        gridWeight: { value: 0.03 },
-        radius: { value: 0.15 },
-      },
-    ]);
+    const line = (position: Node<"float">) =>
+      smoothstep(weight.add(margin).negate(), weight.negate(), position).sub(
+        smoothstep(weight, weight.add(margin), position),
+      );
+    const cross = clamp(line(local.x).add(line(local.y)), 0.0, 1.0);
+
+    // 半径でマスク
+    const radius = materialUniform("radius", "float")
+      .sub(gridMask(id).oneMinus())
+      .toVar();
+    const outsideOf = (position: Node<"float">) =>
+      smoothstep(radius, radius.add(margin), position).add(
+        smoothstep(radius.negate(), radius.add(margin).negate(), position),
+      );
+    const gridLine = clamp(
+      cross.sub(outsideOf(local.x)).sub(outsideOf(local.y)),
+      0.0,
+      1.0,
+    );
+
+    this.opacityNode = materialOpacity
+      .mul(wavyAnimation(id))
+      .mul(reversible(gridLine));
   }
 }

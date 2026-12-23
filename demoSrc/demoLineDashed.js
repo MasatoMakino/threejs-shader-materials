@@ -28,7 +28,7 @@ export class Study {
 
   initObject(scene) {
     const edge = new EdgesGeometry(new BoxGeometry(20, 20, 20), 7);
-    const mat = new ShaderLineMaterial(null, null, {
+    const mat = new ShaderLineMaterial({
       fog: scene.fog !== undefined,
     });
 

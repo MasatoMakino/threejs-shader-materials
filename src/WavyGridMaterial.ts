@@ -1,17 +1,10 @@
-import { GridMaterial } from "./GridMaterial.js";
-import {
-  AnimationChunk,
-  Directions,
-  IWavyAnimatable,
-  MaskMapChunk,
-  ReversibleChunk,
-  WavyAnimationChunk,
-} from "./chunk/index.js";
 import {
   RAFTicker,
   type RAFTickerEventContext,
 } from "@masatomakino/raf-ticker";
-import { ShaderMaterialParameters, UniformsUtils } from "three";
+import type { MeshPhongMaterialParameters } from "three/webgpu";
+import { GridMaterial } from "./GridMaterial.js";
+import { Directions, type IWavyAnimatable } from "./interfaces.js";
 
 /**
  * グリッド状に分割され、Wavyアニメーションを行うマテリアル。
@@ -20,27 +13,10 @@ export abstract class WavyGridMaterial
   extends GridMaterial
   implements IWavyAnimatable
 {
-  protected animationID?: number;
-  protected lastAnimatedTimestamp?: number;
-
-  addTime(delta: number): void {
-    AnimationChunk.addTime(this, delta);
-  }
-
   /**
-   * 波アニメーションを行うか否か。
+   * Elapsed time that the shader reads.
    */
-  get isAnimate(): boolean {
-    return this.uniforms.isAnimate.value;
-  }
-  set isAnimate(value: boolean) {
-    this.uniforms.isAnimate.value = value;
-    if (this.isAnimate) {
-      this.startAnimation();
-    } else {
-      this.stopAnimation();
-    }
-  }
+  time: number = 0.0;
 
   /**
    * 波の速度
@@ -54,79 +30,49 @@ export abstract class WavyGridMaterial
    * 1の場合、幅1ヘックス
    * 0.5の場合、幅2ヘックスになる
    */
-  get waveFrequency(): number {
-    return this.uniforms.waveFrequency.value;
-  }
-  set waveFrequency(value: number) {
-    this.uniforms.waveFrequency.value = value;
-  }
+  waveFrequency: number = 0.2;
 
-  get wavePow(): number {
-    return this.uniforms.wavePow.value;
-  }
-  set wavePow(value: number) {
-    this.uniforms.wavePow.value = value;
-  }
+  wavePow: number = 4.0;
 
   /**
    * 明るさの底上げ
    */
-  get raisedBottom(): number {
-    return this.uniforms.raisedBottom.value;
-  }
-  set raisedBottom(value: number) {
-    this.uniforms.raisedBottom.value = value;
-  }
+  raisedBottom: number = 0.05;
 
   /**
    * 波が発生する方角
    */
-  get direction(): Directions {
-    return this.uniforms.direction.value;
-  }
-  set direction(value: Directions) {
-    this.uniforms.direction.value = value;
+  direction: Directions = Directions.vertical;
+
+  constructor(parameters?: MeshPhongMaterialParameters) {
+    super(parameters);
+    this.isAnimate = true;
   }
 
-  constructor(
-    vertexShader: string,
-    fragmentShader: string,
-    parameters?: ShaderMaterialParameters,
-  ) {
-    super(vertexShader, fragmentShader, parameters);
-    this.isAnimate = this.isAnimate; //reset and start animation
+  addTime(delta: number): void {
+    this.time += delta * this.speed;
   }
 
-  protected initChunks(): void {
-    super.initChunks();
-    WavyAnimationChunk.registerChunk();
-  }
-
-  public static getBasicUniforms(): any {
-    return UniformsUtils.merge([
-      super.getBasicUniforms(),
-      ReversibleChunk.getUniform(),
-      WavyAnimationChunk.getUniform(),
-      MaskMapChunk.getUniform(),
-    ]);
-  }
-
-  protected initDefaultSetting(parameters?: ShaderMaterialParameters): void {
-    super.initDefaultSetting(parameters);
-  }
-
-  /*
-   * IAnimatable implements
+  /**
+   * 波アニメーションを行うか否か。
    */
-  private animationListener = (e: RAFTickerEventContext) => {
+  get isAnimate(): boolean {
+    return this._isAnimate;
+  }
+  set isAnimate(value: boolean) {
+    if (value === this._isAnimate) return;
+    this._isAnimate = value;
+    if (value) {
+      RAFTicker.on("onBeforeTick", this._animationListener);
+    } else {
+      RAFTicker.off("onBeforeTick", this._animationListener);
+    }
+  }
+  private _isAnimate: boolean = false;
+
+  // The "_" prefix keeps NodeMaterial.copy() from copying the listener. A clone
+  // with a copied listener would advance the time of its source.
+  private _animationListener = (e: RAFTickerEventContext) => {
     this.addTime(e.delta / 1000);
   };
-
-  protected startAnimation() {
-    RAFTicker.on("onBeforeTick", this.animationListener);
-  }
-
-  protected stopAnimation(): void {
-    RAFTicker.off("onBeforeTick", this.animationListener);
-  }
 }

@@ -1,24 +1,24 @@
-import { IExpandable } from "../chunk/index.js";
+import { vec3 } from "three/tsl";
+import type { MeshPhongMaterialParameters } from "three/webgpu";
+import type { IExpandable } from "../interfaces.js";
+import { expandedPosition } from "../tsl/expansion.js";
 import { RimEffectMaterial } from "./RimEffectMaterial.js";
 
 /**
  * モデルの外周を発光させるマテリアル。
  * 縁の発光と膨張を掛け合わせて、元のモデルの周辺を発光させる。
+ * Lights and `emissive` do not affect this material.
  */
 export class OuterGlowMaterial
   extends RimEffectMaterial
   implements IExpandable
 {
-  get expansionStrength(): number {
-    return this.uniforms.expansionStrength.value;
-  }
-  set expansionStrength(value: number) {
-    this.uniforms.expansionStrength.value = value;
-  }
+  expansionStrength: number = 0.0;
 
-  protected initDefines(): void {
-    super.initDefines();
-    this.defines.USE_LIGHT = false;
-    this.defines.USE_EXPANSION = true;
+  constructor(parameters?: MeshPhongMaterialParameters) {
+    super(parameters);
+    this.lights = false;
+    this.emissiveNode = vec3(0.0);
+    this.positionNode = expandedPosition();
   }
 }

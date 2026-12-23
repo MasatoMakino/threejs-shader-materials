@@ -1,61 +1,41 @@
+import type { Texture } from "three";
+import type { IMaskable, IReversible } from "./interfaces.js";
 import { ShaderPhongMaterial } from "./ShaderPhongMaterial.js";
-import {
-  IMaskable,
-  IReversible,
-  MaskMapChunk,
-  RepeatPatternChunk,
-  ReversibleChunk,
-} from "./chunk/index.js";
-import { Texture, UniformsUtils } from "three";
 
 /**
  * グリッド状に分割されたマテリアル。
  */
-
 export abstract class GridMaterial
   extends ShaderPhongMaterial
   implements IReversible, IMaskable
 {
-  get division(): number {
-    return this.uniforms.division.value;
-  }
-  set division(value: number) {
-    this.uniforms.division.value = value;
-  }
+  division: number = 32.0;
+  divisionScaleX: number = 1.0;
 
-  get divisionScaleX(): number {
-    return this.uniforms.divisionScaleX.value;
-  }
-  set divisionScaleX(value: number) {
-    this.uniforms.divisionScaleX.value = value;
-  }
-
+  // NodeMaterial.copy() copies an "is" property only when it has a setter.
   get isReversed(): boolean {
-    return this.uniforms.isReversed.value;
+    return this._isReversed;
   }
   set isReversed(value: boolean) {
-    this.uniforms.isReversed.value = value;
+    this._isReversed = value;
   }
+  private _isReversed: boolean = false;
 
-  get maskTexture(): Texture {
-    return MaskMapChunk.getMaskTexture(this);
+  get maskTexture(): Texture | null {
+    return this._maskTexture;
   }
-  set maskTexture(val: Texture) {
-    MaskMapChunk.setMaskTexture(this, val);
+  set maskTexture(value: Texture | null) {
+    if ((value == null) !== (this._maskTexture == null)) {
+      this.needsUpdate = true;
+    }
+    this._maskTexture = value;
   }
+  private _maskTexture: Texture | null = null;
 
-  protected initChunks(): void {
-    super.initChunks();
-    MaskMapChunk.registerChunk();
-    ReversibleChunk.registerChunk();
-  }
-
-  public static getBasicUniforms(): any {
-    return UniformsUtils.merge([
-      ShaderPhongMaterial.getBasicUniforms(),
-      ReversibleChunk.getUniform(),
-      MaskMapChunk.getUniform(),
-      RepeatPatternChunk.getUniform(),
-    ]);
+  /**
+   * The shader depends on the presence of `maskTexture`, which three.js does not track.
+   */
+  customProgramCacheKey(): string {
+    return `${super.customProgramCacheKey()}_${this.maskTexture != null}`;
   }
 }

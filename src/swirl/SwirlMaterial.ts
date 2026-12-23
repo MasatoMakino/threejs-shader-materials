@@ -1,123 +1,90 @@
-import { AnimationChunk, IAnimatable, ShaderPhongMaterial } from "../index.js";
-import { fragment } from "./SwirlMaterial.glsl.js";
-import {
-  RAFTicker,
-  type RAFTickerEventContext,
-} from "@masatomakino/raf-ticker";
-import {
-  RepeatWrapping,
-  ShaderMaterialParameters,
-  Texture,
-  UniformsUtils,
-  Vector2,
-} from "three";
+import { RepeatWrapping, Vector2, type Texture } from "three";
+import { cos, length, max, rotateUV, sin, uv, vec2, vec4 } from "three/tsl";
+import type { MeshPhongMaterialParameters } from "three/webgpu";
+import { AnimatedPhongMaterial } from "../AnimatedPhongMaterial.js";
+import { materialTexture, materialUniform } from "../tsl/materialInput.js";
 
-export class SwirlMaterial extends ShaderPhongMaterial implements IAnimatable {
-  /*
-   * implements IAnimatable
-   */
+/**
+ * リピートモードは強制的にRepeatWrappingに
+ */
+const setRepeat = (value: Texture | null) => {
+  if (value) {
+    value.wrapS = RepeatWrapping;
+    value.wrapT = RepeatWrapping;
+  }
+};
+
+/**
+ * 渦巻き状にUV座標を変形させるマテリアル
+ */
+export class SwirlMaterial extends AnimatedPhongMaterial {
   speed: number = -0.02;
+
+  uvRotation: number = 0.0;
+  swirlRotation: number = 3.14;
+  radius: number = 0.5;
+  center: Vector2 = new Vector2(0.5, 0.5);
+
+  // No initializer, for the same reason as _alphaMap of ShaderPhongMaterial.
+  declare protected _map: Texture | null;
+
+  constructor(parameters?: MeshPhongMaterialParameters) {
+    super(parameters);
+
+    const center = materialUniform("center", "vec2");
+    const radius = materialUniform("radius", "float");
+
+    const offset = rotateUV(
+      uv(),
+      materialUniform("uvRotation", "float").negate(),
+      center,
+    )
+      .sub(center)
+      .toVar();
+    // 1 at the center, 0 outside the radius
+    const percent = max(radius.sub(length(offset)).div(radius), 0.0).toVar();
+    const theta = percent
+      .mul(percent)
+      .mul(materialUniform("swirlRotation", "float"))
+      .toVar();
+    const swirlUV = vec2(
+      offset.x.mul(cos(theta)).sub(offset.y.mul(sin(theta))),
+      offset.x.mul(sin(theta)).add(offset.y.mul(cos(theta))),
+    )
+      .add(center)
+      .add(materialUniform("time", "float"))
+      .toVar();
+
+    this.colorNode = vec4(materialUniform("color", "color"), 1.0).mul(
+      materialTexture("map", swirlUV),
+    );
+    this.opacityNode = materialUniform("opacity", "float").mul(
+      materialTexture("alphaMap", swirlUV).g,
+    );
+  }
+
+  get map(): Texture | null {
+    return this._map;
+  }
+  set map(value: Texture | null) {
+    if ((value == null) !== (this._map == null)) {
+      this.needsUpdate = true;
+    }
+    this._map = value;
+    setRepeat(value);
+  }
+
+  get alphaMap(): Texture | null {
+    return super.alphaMap;
+  }
+  set alphaMap(value: Texture | null) {
+    super.alphaMap = value;
+    setRepeat(value);
+  }
+
   addTime(delta: number): void {
     if (this.isAnimate) {
-      AnimationChunk.addTime(this, delta);
+      super.addTime(delta);
     }
-  }
-  get isAnimate(): boolean {
-    return this.uniforms.isAnimate.value;
-  }
-  set isAnimate(value: boolean) {
-    this.uniforms.isAnimate.value = value;
-    if (this.isAnimate) {
-      this.startAnimation();
-    } else {
-      this.stopAnimation();
-    }
-  }
-
-  protected onSetMap(val: Texture): void {
-    super.onSetMap(val);
-    this.setRepeat(val);
-  }
-
-  protected onSetAlphaMap(value: Texture): void {
-    super.onSetAlphaMap(value);
-    this.setRepeat(value);
-  }
-
-  /**
-   * リピートモードは強制的にRepeatWrappingに
-   * @param value
-   */
-  private setRepeat(value?: Texture) {
-    if (value) {
-      value.wrapS = RepeatWrapping;
-      value.wrapT = RepeatWrapping;
-    }
-  }
-
-  get uvRotation(): number {
-    return this.uniforms.uvRotation.value;
-  }
-  set uvRotation(value: number) {
-    this.uniforms.uvRotation.value = value;
-  }
-
-  get swirlRotation(): number {
-    return this.uniforms.swirlRotation.value;
-  }
-  set swirlRotation(value: number) {
-    this.uniforms.swirlRotation.value = value;
-  }
-
-  get radius(): number {
-    return this.uniforms.radius.value;
-  }
-  set radius(value: number) {
-    this.uniforms.radius.value = value;
-  }
-
-  get center(): Vector2 {
-    return this.uniforms.center.value;
-  }
-  set center(value: Vector2) {
-    this.uniforms.center.value = value;
-  }
-
-  constructor(parameters?: ShaderMaterialParameters) {
-    super(null, fragment, parameters);
-    this.isAnimate = this.isAnimate;
-  }
-
-  protected initChunks(): void {
-    super.initChunks();
-    AnimationChunk.registerChunk();
-  }
-
-  protected initUniforms(): void {
-    this.uniforms = UniformsUtils.merge([
-      ShaderPhongMaterial.getBasicUniforms(),
-      AnimationChunk.getUniform(),
-      {
-        uvRotation: { value: 0.0 },
-        swirlRotation: { value: 3.14 },
-        radius: { value: 0.5 },
-        center: { value: new Vector2(0.5, 0.5) },
-      },
-    ]);
-  }
-
-  /*
-   * IAnimatable implements
-   */
-  private animationListener = (e: RAFTickerEventContext) => {
-    this.addTime(e.delta / 1000);
-  };
-
-  protected startAnimation() {
-    RAFTicker.on("onBeforeTick", this.animationListener);
-  }
-
-  protected stopAnimation(): void {
-    RAFTicker.off("onBeforeTick", this.animationListener);
   }
 }

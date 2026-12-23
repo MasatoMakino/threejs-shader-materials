@@ -4,10 +4,10 @@ import { ShaderPhongMaterial } from "../src/index.js";
 import { initScene } from "./Common.js";
 
 describe("ShaderPhongMaterial", () => {
-  it("should handle glsl inclusion and render correctly", () => {
+  it("should compile and render with WebGLRenderer", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 
-    const material = new ShaderPhongMaterial(null, null);
+    const material = new ShaderPhongMaterial();
     const cube = new Mesh(new BoxGeometry(10, 10, 10), material);
     scene.add(cube);
 
@@ -15,7 +15,7 @@ describe("ShaderPhongMaterial", () => {
   });
 
   it("should get and set color correctly", () => {
-    const material = new ShaderPhongMaterial(null, null);
+    const material = new ShaderPhongMaterial();
     const color = new Color(0xff0000);
 
     material.color = color;
@@ -24,7 +24,7 @@ describe("ShaderPhongMaterial", () => {
   });
 
   it("should get and set uniformOpacity correctly", () => {
-    const material = new ShaderPhongMaterial(null, null);
+    const material = new ShaderPhongMaterial();
     const opacity = 0.5;
 
     material.uniformOpacity = opacity;
@@ -33,7 +33,7 @@ describe("ShaderPhongMaterial", () => {
   });
 
   it("should get and set emessive correctly", () => {
-    const material = new ShaderPhongMaterial(null, null);
+    const material = new ShaderPhongMaterial();
     const emissive = new Color(0xff0000);
 
     material.emissive = emissive;
@@ -41,7 +41,7 @@ describe("ShaderPhongMaterial", () => {
   });
 
   it("should get and set map correctly", () => {
-    const material = new ShaderPhongMaterial(null, null);
+    const material = new ShaderPhongMaterial();
     const map = new Texture();
 
     material.map = map;
@@ -49,7 +49,7 @@ describe("ShaderPhongMaterial", () => {
   });
 
   it("should get and set alphaMap correctly", () => {
-    const material = new ShaderPhongMaterial(null, null);
+    const material = new ShaderPhongMaterial();
     const alphaMap = new Texture();
 
     material.alphaMap = alphaMap;

@@ -1,81 +1,43 @@
+import { Color } from "three";
+import { mix, smoothstep, uv, vec4 } from "three/tsl";
+import type { SpriteMaterialParameters } from "three/webgpu";
 import { ShaderSpriteMaterial } from "../ShaderSpriteMaterial.js";
-import { fragment } from "./SpriteCloudMaterial.glsl.js";
-import { SpriteChunk } from "../chunk/SpriteChunk.js";
-import { Color, ShaderMaterialParameters, UniformsUtils } from "three";
+import { materialTexture, materialUniform } from "../tsl/materialInput.js";
 
+/**
+ * スプライトで雲を描画するマテリアル
+ */
 export class SpriteCloudMaterial extends ShaderSpriteMaterial {
-  constructor(parameters?: ShaderMaterialParameters) {
-    super(null, fragment, parameters);
-  }
+  rimStrength: number = 0.2;
+  bottomStrength: number = 0.75;
+  rimColor: Color = new Color(0xffffff);
+  skyColor: Color = new Color(0xcccccc);
+  rimCenter: number = 0.6;
+  rimRange: number = 0.15;
 
-  /**
-   * uniformsを初期化する。
-   */
-  protected initUniforms(): void {
-    super.initUniforms();
-    this.uniforms = UniformsUtils.merge([
-      this.uniforms,
-      {
-        rimStrength: { value: 0.2 },
-        bottomStrength: { value: 0.75 },
-        rimColor: { value: new Color(0xffffff) },
-        skyColor: { value: new Color(0xcccccc) },
-        rimCenter: { value: 0.6 },
-        rimRange: { value: 0.15 },
-      },
-    ]);
-  }
+  constructor(parameters?: SpriteMaterialParameters) {
+    super(parameters);
 
-  protected initDefines(): void {
-    this.defines = Object.assign(
-      {
-        USE_UV: true,
-      },
-      SpriteChunk.getDefines(),
-      this.defines,
+    const texel = materialTexture("map", uv()).toVar();
+    const rimCenter = materialUniform("rimCenter", "float");
+    const rimRange = materialUniform("rimRange", "float");
+
+    const bottom = texel.g
+      .oneMinus()
+      .mul(materialUniform("bottomStrength", "float"));
+    const edge = smoothstep(rimCenter.sub(rimRange), rimCenter, texel.a).sub(
+      smoothstep(rimCenter, rimCenter.add(rimRange), texel.a),
     );
-  }
 
-  protected initDefaultSetting(parameters?: ShaderMaterialParameters): void {
-    super.initDefaultSetting(parameters);
-  }
+    const cloudColor = mix(
+      materialUniform("color", "color"),
+      materialUniform("skyColor", "color"),
+      bottom,
+    );
+    const rim = materialUniform("rimColor", "color")
+      .mul(edge)
+      .mul(materialUniform("rimStrength", "float"));
 
-  get rimCenter(): number {
-    return this.uniforms.rimCenter.value;
-  }
-  set rimCenter(value: number) {
-    this.uniforms.rimCenter.value = value;
-  }
-  get rimRange(): number {
-    return this.uniforms.rimRange.value;
-  }
-  set rimRange(value: number) {
-    this.uniforms.rimRange.value = value;
-  }
-
-  get rimStrength(): number {
-    return this.uniforms.rimStrength.value;
-  }
-  set rimStrength(value: number) {
-    this.uniforms.rimStrength.value = value;
-  }
-  get bottomStrength(): number {
-    return this.uniforms.bottomStrength.value;
-  }
-  set bottomStrength(value: number) {
-    this.uniforms.bottomStrength.value = value;
-  }
-
-  get rimColor(): Color {
-    return this.uniforms.rimColor.value;
-  }
-  set rimColor(value: Color) {
-    this.uniforms.rimColor.value = value;
-  }
-  get skyColor(): Color {
-    return this.uniforms.skyColor.value;
-  }
-  set skyColor(value: Color) {
-    this.uniforms.skyColor.value = value;
+    this.colorNode = vec4(cloudColor.add(rim), texel.a);
   }
 }

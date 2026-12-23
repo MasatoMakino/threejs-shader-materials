@@ -4,7 +4,7 @@ import { CellularNoiseMaterial } from "../../src/index.js";
 import { initScene, testAnimateProperty } from "../Common.js";
 
 describe("CellularNoiseMaterial", () => {
-  it("should handle glsl inclusion and render correctly", () => {
+  it("should compile and render with WebGLRenderer", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 
     const material = new CellularNoiseMaterial();

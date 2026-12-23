@@ -15,7 +15,7 @@ describe("ContourMaterial", () => {
     expect(material.side).toBe(FrontSide);
   });
 
-  it("should handle glsl inclusion and render correctly", () => {
+  it("should compile and render with WebGLRenderer", () => {
     testRendering(new ContourMaterial());
   });
 

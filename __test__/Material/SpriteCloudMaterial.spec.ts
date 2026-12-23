@@ -9,7 +9,7 @@ describe("SpriteCloudMaterial", () => {
     material = new SpriteCloudMaterial();
   });
 
-  it("should handle glsl inclusion and render correctly", () => {
+  it("should compile and render with WebGLRenderer", () => {
     testRendering(material);
   });
 

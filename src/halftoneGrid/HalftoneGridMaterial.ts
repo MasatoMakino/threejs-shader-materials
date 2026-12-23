@@ -1,29 +1,40 @@
-import { vertex } from "../ShaderPhongMaterial.glsl.js";
+import {
+  clamp,
+  float,
+  length,
+  materialOpacity,
+  normalize,
+  smoothstep,
+  vec2,
+} from "three/tsl";
+import type { MeshPhongMaterialParameters } from "three/webgpu";
+import { wavyAnimation } from "../tsl/animation.js";
+import { gridMask, gridUV, reversible, staggeredCell } from "../tsl/grid.js";
+import { materialUniform } from "../tsl/materialInput.js";
 import { WavyGridMaterial } from "../WavyGridMaterial.js";
-import { fragment } from "./HalftoneGridMaterial.glsl.js";
-import { ShaderMaterialParameters, UniformsUtils } from "three";
 
 /**
  * MaskMapをハーフトーン分解するマテリアル
  */
 export class HalftoneGridMaterial extends WavyGridMaterial {
-  get radius(): number {
-    return this.uniforms.radius.value;
-  }
-  set radius(value: number) {
-    this.uniforms.radius.value = value;
-  }
+  radius: number = 0.75;
 
-  constructor(parameters?: ShaderMaterialParameters) {
-    super(vertex, fragment, parameters);
-  }
+  constructor(parameters?: MeshPhongMaterialParameters) {
+    super(parameters);
 
-  protected initUniforms(): void {
-    this.uniforms = UniformsUtils.merge([
-      WavyGridMaterial.getBasicUniforms(),
-      {
-        radius: { value: 0.75 },
-      },
-    ]);
+    const { local, id } = staggeredCell(gridUV(), normalize(vec2(1.0, 1.73)));
+    const distance = length(local)
+      .mul(4.0)
+      .div(materialUniform("radius", "float"))
+      .div(gridMask(id));
+    const halftoneDot = smoothstep(
+      0.0,
+      0.1,
+      clamp(float(1.0).sub(distance), 0.0, 1.0),
+    );
+
+    this.opacityNode = materialOpacity
+      .mul(wavyAnimation(id))
+      .mul(reversible(halftoneDot));
   }
 }

@@ -1,13 +1,13 @@
-import { Sprite, Color, Vector2, Matrix3, Texture } from "three";
+import { Sprite, Color, Vector2, Texture } from "three";
 import { describe, expect, it } from "vitest";
 import { ShaderSpriteMaterial } from "../src/index.js";
 import { initScene } from "./Common.js";
 
 describe("ShaderSpriteMaterial", () => {
-  it("should handle glsl inclusion and render correctly", () => {
+  it("should compile and render with WebGLRenderer", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 
-    const material = new ShaderSpriteMaterial(null, null);
+    const material = new ShaderSpriteMaterial();
     const sprite = new Sprite(material);
     scene.add(sprite);
 
@@ -17,7 +17,7 @@ describe("ShaderSpriteMaterial", () => {
   });
 
   it("should get and set color correctly", () => {
-    const material = new ShaderSpriteMaterial(null, null);
+    const material = new ShaderSpriteMaterial();
     const color = new Color(0xff0000);
 
     material.color = color;
@@ -27,7 +27,7 @@ describe("ShaderSpriteMaterial", () => {
   });
 
   it("should get and set center correctly", () => {
-    const material = new ShaderSpriteMaterial(null, null);
+    const material = new ShaderSpriteMaterial();
     const center = new Vector2(0.5, 0.5);
 
     material.center = center;
@@ -37,7 +37,7 @@ describe("ShaderSpriteMaterial", () => {
   });
 
   it("should get and set rotation correctly", () => {
-    const material = new ShaderSpriteMaterial(null, null);
+    const material = new ShaderSpriteMaterial();
     const rotation = Math.PI / 4; // 45 degrees
 
     material.rotation = rotation;
@@ -46,18 +46,8 @@ describe("ShaderSpriteMaterial", () => {
     expect(retrievedRotation).toEqual(rotation);
   });
 
-  it("should get and set uvTransform correctly", () => {
-    const material = new ShaderSpriteMaterial(null, null);
-    const uvTransform = new Matrix3();
-
-    material.uvTransform = uvTransform;
-    const retrievedUvTransform = material.uvTransform;
-
-    expect(retrievedUvTransform).toEqual(uvTransform);
-  });
-
   it("should get and set map correctly", () => {
-    const material = new ShaderSpriteMaterial(null, null);
+    const material = new ShaderSpriteMaterial();
     const map = new Texture();
 
     material.map = map;
@@ -67,7 +57,7 @@ describe("ShaderSpriteMaterial", () => {
   });
 
   it("should get and set alphaMap correctly", () => {
-    const material = new ShaderSpriteMaterial(null, null);
+    const material = new ShaderSpriteMaterial();
     const alphaMap = new Texture();
 
     material.alphaMap = alphaMap;

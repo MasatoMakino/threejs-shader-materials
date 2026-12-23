@@ -1,83 +1,50 @@
-import { ShaderPhongMaterial } from "../index.js";
-import { vertex } from "../ShaderPhongMaterial.glsl.js";
-import { ITiledFBM, TilingFBMChunk } from "../chunk/index.js";
-import { fragment } from "./FBMDissolveMaterial.glsl.js";
-import { Color, ShaderMaterialParameters, UniformsUtils } from "three";
+import { Color } from "three";
+import { clamp, materialOpacity, smoothstep, uv, vec4 } from "three/tsl";
+import type { MeshPhongMaterialParameters } from "three/webgpu";
+import type { ITiledFBM } from "../interfaces.js";
+import { ShaderPhongMaterial } from "../ShaderPhongMaterial.js";
+import { baseColor, materialUniform } from "../tsl/materialInput.js";
+import { tilingFBM } from "../tsl/tilingFBM.js";
 
+/**
+ * FBMノイズを使ったディゾルブマテリアル
+ */
 export class FBMDissolveMaterial
   extends ShaderPhongMaterial
   implements ITiledFBM
 {
-  get tiles(): number {
-    return this.uniforms.tiles.value;
-  }
-  set tiles(value: number) {
-    this.uniforms.tiles.value = value;
-  }
-  get hashLoop(): number {
-    return this.uniforms.hashLoop.value;
-  }
-  set hashLoop(value: number) {
-    this.uniforms.hashLoop.value = value;
-  }
-  get amp(): number {
-    return this.uniforms.amp.value;
-  }
-  set amp(value: number) {
-    this.uniforms.amp.value = value;
-  }
+  tiles: number = 2.0;
+  hashLoop: number = 8.0;
+  amp: number = 0.5;
 
-  get progress(): number {
-    return this.uniforms.progress.value;
-  }
-  set progress(value: number) {
-    this.uniforms.progress.value = value;
-  }
+  progress: number = 0.0;
+  edgeWeight: number = 0.1;
+  edgeColor: Color = new Color(1.0, 1.0, 1.0);
 
-  get edgeWeight(): number {
-    return this.uniforms.edgeWeight.value;
-  }
-  set edgeWeight(value: number) {
-    this.uniforms.edgeWeight.value = value;
-  }
+  constructor(parameters?: MeshPhongMaterialParameters) {
+    super(parameters);
 
-  get edgeColor(): Color {
-    return this.uniforms.edgeColor.value;
-  }
-  set edgeColor(value: Color) {
-    this.uniforms.edgeColor.value = value;
-  }
+    const progress = materialUniform("progress", "float");
+    const edgeWeight = materialUniform("edgeWeight", "float");
+    const noise = tilingFBM(
+      uv().mul(materialUniform("tiles", "float")),
+    ).toVar();
 
-  /**
-   *
-   * @param parameters
-   */
-  constructor(parameters?: ShaderMaterialParameters) {
-    super(vertex, fragment, parameters);
-  }
+    const edge = clamp(
+      smoothstep(progress.sub(edgeWeight), progress, noise).sub(
+        smoothstep(progress, progress.add(edgeWeight), noise),
+      ),
+      0.0,
+      1.0,
+    );
 
-  protected initUniforms(): void {
-    this.uniforms = UniformsUtils.merge([
-      ShaderPhongMaterial.getBasicUniforms(),
-      TilingFBMChunk.getUniform(),
-      {
-        progress: { value: 0.0 },
-        edgeWeight: { value: 0.1 },
-        edgeColor: { value: new Color(1.0, 1.0, 1.0) },
-      },
-    ]);
-  }
-
-  protected initChunks(): void {
-    super.initChunks();
-    TilingFBMChunk.registerChunk();
-  }
-
-  /**
-   * definesを初期化する。
-   */
-  protected initDefines(): void {
-    super.initDefines();
-    this.defines = Object.assign({}, TilingFBMChunk.getDefines(), this.defines);
+    const base = baseColor();
+    this.colorNode = vec4(
+      base.rgb.add(materialUniform("edgeColor", "color").mul(edge)),
+      base.a,
+    );
+    this.opacityNode = materialOpacity.mul(
+      smoothstep(progress.sub(0.01), progress, noise).oneMinus(),
+    );
   }
 }

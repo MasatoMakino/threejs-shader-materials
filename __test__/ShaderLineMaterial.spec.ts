@@ -4,10 +4,10 @@ import { ShaderLineMaterial } from "../src/index.js";
 import { initScene } from "./Common.js";
 
 describe("ShaderLineMaterial", () => {
-  it("should handle glsl inclusion and render correctly", () => {
+  it("should compile and render with WebGLRenderer", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 
-    const material = new ShaderLineMaterial(null, null);
+    const material = new ShaderLineMaterial();
     const line = new Line(new BufferGeometry(), material);
     scene.add(line);
 
@@ -15,7 +15,7 @@ describe("ShaderLineMaterial", () => {
   });
 
   it("should get and set color correctly", () => {
-    const material = new ShaderLineMaterial(null, null);
+    const material = new ShaderLineMaterial();
     const color = new Color(0xff0000);
 
     material.color = color;
@@ -25,7 +25,7 @@ describe("ShaderLineMaterial", () => {
   });
 
   it("should get and set uniformOpacity correctly", () => {
-    const material = new ShaderLineMaterial(null, null);
+    const material = new ShaderLineMaterial();
     const opacity = 0.5;
 
     material.uniformOpacity = opacity;
@@ -35,7 +35,7 @@ describe("ShaderLineMaterial", () => {
   });
 
   it("should get and set scale correctly", () => {
-    const material = new ShaderLineMaterial(null, null);
+    const material = new ShaderLineMaterial();
     const scale = 2.0;
 
     material.scale = scale;
@@ -45,7 +45,7 @@ describe("ShaderLineMaterial", () => {
   });
 
   it("should get and set dashSize correctly", () => {
-    const material = new ShaderLineMaterial(null, null);
+    const material = new ShaderLineMaterial();
     const dashSize = 3.0;
 
     material.dashSize = dashSize;
@@ -55,7 +55,7 @@ describe("ShaderLineMaterial", () => {
   });
 
   it("should get and set totalSize correctly", () => {
-    const material = new ShaderLineMaterial(null, null);
+    const material = new ShaderLineMaterial();
     const totalSize = 5.0;
 
     material.totalSize = totalSize;

@@ -1,23 +1,16 @@
-import { IExpandable, ShaderPhongMaterial } from "../index.js";
-import { ShaderMaterialParameters } from "three";
+import type { MeshPhongMaterialParameters } from "three/webgpu";
+import type { IExpandable } from "../interfaces.js";
+import { ShaderPhongMaterial } from "../ShaderPhongMaterial.js";
+import { expandedPosition } from "../tsl/expansion.js";
 
 export class ExpansionMaterial
   extends ShaderPhongMaterial
   implements IExpandable
 {
-  get expansionStrength(): number {
-    return this.uniforms.expansionStrength.value;
-  }
-  set expansionStrength(value: number) {
-    this.uniforms.expansionStrength.value = value;
-  }
+  expansionStrength: number = 0.0;
 
-  constructor(parameters?: ShaderMaterialParameters) {
-    super(null, null, parameters);
-  }
-
-  protected initDefines(): void {
-    super.initDefines();
-    this.defines.USE_EXPANSION = true;
+  constructor(parameters?: MeshPhongMaterialParameters) {
+    super(parameters);
+    this.positionNode = expandedPosition();
   }
 }
