@@ -14,6 +14,7 @@ import {
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Sky } from "three/examples/jsm/objects/Sky.js";
+import { WebGLNodesHandler } from "three/examples/jsm/tsl/WebGLNodesHandler.js";
 
 export class Common {
   static initScene() {
@@ -57,6 +58,7 @@ export class Common {
       });
     };
     const renderer = getRenderer();
+    renderer.setNodesHandler(new WebGLNodesHandler());
     renderer.setClearColor(new Color(color));
     renderer.setSize(W, H);
     renderer.setPixelRatio(window.devicePixelRatio);

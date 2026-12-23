@@ -24,7 +24,7 @@
   "license": "MIT",
   "peerDependencies": {
     "@masatomakino/raf-ticker": "0.5.3 - 0.7.x",
-    "three": "0.168.0 - 0.187.x"
+    "three": "0.187.x"
   },
   "devDependencies": {
     "@masatomakino/demo-showcase": "^0.1.4",

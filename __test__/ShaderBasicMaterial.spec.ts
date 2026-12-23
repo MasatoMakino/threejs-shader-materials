@@ -4,10 +4,10 @@ import { ShaderBasicMaterial } from "../src/index.js";
 import { initScene } from "./Common.js";
 
 describe("ShaderBasicMaterial", () => {
-  it("should handle glsl inclusion and render correctly", () => {
+  it("should compile and render with WebGLRenderer", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 
-    const material = new ShaderBasicMaterial(null, null);
+    const material = new ShaderBasicMaterial();
     const cube = new Mesh(new BoxGeometry(10, 10, 10), material);
     scene.add(cube);
 
@@ -15,7 +15,7 @@ describe("ShaderBasicMaterial", () => {
   });
 
   it("should get and set color correctly", () => {
-    const material = new ShaderBasicMaterial(null, null);
+    const material = new ShaderBasicMaterial();
     const color = new Color(0xff0000);
 
     material.color = color;
@@ -25,7 +25,7 @@ describe("ShaderBasicMaterial", () => {
   });
 
   it("should get and set uniformOpacity correctly", () => {
-    const material = new ShaderBasicMaterial(null, null);
+    const material = new ShaderBasicMaterial();
     const opacity = 0.5;
 
     material.uniformOpacity = opacity;

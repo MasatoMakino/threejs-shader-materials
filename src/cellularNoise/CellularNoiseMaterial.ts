@@ -1,83 +1,37 @@
-import { AnimationChunk, IAnimatable, ShaderPhongMaterial } from "../index.js";
-import { fragment } from "./CellularNoiseMaterial.glsl.js";
-import {
-  RAFTicker,
-  type RAFTickerEventContext,
-} from "@masatomakino/raf-ticker";
-import { ShaderMaterialParameters, UniformsUtils } from "three";
+import { materialOpacity, uv, vec2, vec4 } from "three/tsl";
+import type { MeshPhongMaterialParameters } from "three/webgpu";
+import { AnimatedPhongMaterial } from "../AnimatedPhongMaterial.js";
+import { cellularNoise } from "../tsl/cellularNoise.js";
+import { baseColor, materialUniform } from "../tsl/materialInput.js";
 
-export class CellularNoiseMaterial
-  extends ShaderPhongMaterial
-  implements IAnimatable
-{
-  /*
-   * implements IAnimatable
-   */
+export class CellularNoiseMaterial extends AnimatedPhongMaterial {
   speed: number = -0.02;
+
+  grid: number = 3.0;
+  divisionScaleX: number = 1.0;
+
+  constructor(parameters?: MeshPhongMaterialParameters) {
+    super(parameters);
+
+    const grid = materialUniform("grid", "float");
+    const cells = vec2(
+      grid.mul(materialUniform("divisionScaleX", "float")),
+      grid,
+    );
+    const distance = cellularNoise(
+      uv(),
+      cells,
+      materialUniform("time", "float"),
+    ).toVar();
+
+    const base = baseColor();
+    this.colorNode = vec4(base.rgb.mul(distance), base.a);
+    this.opacityNode = materialOpacity.mul(distance);
+  }
 
   addTime(delta: number): void {
     if (this.isAnimate) {
-      AnimationChunk.addTime(this, delta);
+      super.addTime(delta);
     }
-  }
-  get isAnimate(): boolean {
-    return this.uniforms.isAnimate.value;
-  }
-  set isAnimate(value: boolean) {
-    this.uniforms.isAnimate.value = value;
-    if (this.isAnimate) {
-      this.startAnimation();
-    } else {
-      this.stopAnimation();
-    }
-  }
-
-  get grid(): number {
-    return this.uniforms.grid.value;
-  }
-  set grid(value: number) {
-    this.uniforms.grid.value = value;
-  }
-
-  get divisionScaleX(): number {
-    return this.uniforms.divisionScaleX.value;
-  }
-  set divisionScaleX(value: number) {
-    this.uniforms.divisionScaleX.value = value;
-  }
-
-  constructor(parameters?: ShaderMaterialParameters) {
-    super(null, fragment, parameters);
-    this.isAnimate = this.isAnimate;
-  }
-
-  protected initChunks(): void {
-    super.initChunks();
-    AnimationChunk.registerChunk();
-  }
-
-  protected initUniforms(): void {
-    this.uniforms = UniformsUtils.merge([
-      ShaderPhongMaterial.getBasicUniforms(),
-      AnimationChunk.getUniform(),
-      {
-        grid: { value: 3.0 },
-        divisionScaleX: { value: 1.0 },
-      },
-    ]);
-  }
-  /*
-   * IAnimatable implements
-   */
-  private animationListener = (e: RAFTickerEventContext) => {
-    this.addTime(e.delta / 1000);
-  };
-
-  protected startAnimation() {
-    RAFTicker.on("onBeforeTick", this.animationListener);
-  }
-
-  protected stopAnimation(): void {
-    RAFTicker.off("onBeforeTick", this.animationListener);
   }
 }

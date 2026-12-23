@@ -4,7 +4,7 @@ import { FBMDissolveMaterial } from "../../src/index.js";
 import { initScene } from "../Common.js";
 
 describe("FBMDissolveMaterial", () => {
-  it("should handle glsl inclusion and render correctly", () => {
+  it("should compile and render with WebGLRenderer", () => {
     const { scene, camera, renderer } = initScene(1, 1);
 
     const material = new FBMDissolveMaterial();

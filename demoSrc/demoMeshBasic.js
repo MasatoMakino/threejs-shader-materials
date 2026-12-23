@@ -28,7 +28,7 @@ export class Study {
 
   initObject(scene) {
     const geo = new PlaneGeometry(20, 20);
-    const mat = new ShaderBasicMaterial(null, null, {
+    const mat = new ShaderBasicMaterial({
       fog: scene.fog !== undefined,
     });
 

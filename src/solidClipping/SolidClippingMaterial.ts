@@ -1,40 +1,33 @@
+import { Color, DoubleSide } from "three";
+import { frontFacing, output, select, vec4 } from "three/tsl";
+import type { MeshPhongMaterialParameters } from "three/webgpu";
+import { ShaderPhongMaterial } from "../ShaderPhongMaterial.js";
+import { insideClippingPlanes } from "../tsl/clipping.js";
+import { materialUniform } from "../tsl/materialInput.js";
+
 /**
  * ライトに影響を受けない、ソリッドな切断面をもつマテリアル
  */
-import { ShaderPhongMaterial } from "../index.js";
-import { fragment } from "./SolidClippingMaterial.glsl.js";
-import {
-  Color,
-  DoubleSide,
-  ShaderMaterialParameters,
-  UniformsUtils,
-  Vector3,
-} from "three";
-
 export class SolidClippingMaterial extends ShaderPhongMaterial {
-  get cutSectionColor(): Color {
-    return this.uniforms.cutSectionColor.value;
-  }
-  set cutSectionColor(value: Color) {
-    this.uniforms.cutSectionColor.value = value;
-  }
+  cutSectionColor: Color = new Color(1.0, 1.0, 1.0);
 
-  constructor(parameters?: ShaderMaterialParameters) {
-    super(null, fragment, parameters);
-  }
-
-  protected initUniforms(): void {
-    this.uniforms = UniformsUtils.merge([
-      ShaderPhongMaterial.getBasicUniforms(),
-      {
-        cutSectionColor: { value: new Color(1.0, 1.0, 1.0) },
-      },
-    ]);
-  }
-
-  protected initDefaultSetting(parameters?: ShaderMaterialParameters): void {
-    super.initDefaultSetting(parameters);
-    this.clipping = true;
+  constructor(parameters?: MeshPhongMaterialParameters) {
+    super(parameters);
     this.side = DoubleSide;
+
+    this.maskNode = insideClippingPlanes();
+    this.outputNode = select(
+      frontFacing,
+      output,
+      vec4(materialUniform("cutSectionColor", "color"), output.a),
+    );
+  }
+
+  /**
+   * The shader depends on the number of clipping planes and on how they combine.
+   */
+  customProgramCacheKey(): string {
+    const count = this.clippingPlanes?.length ?? 0;
+    return `${super.customProgramCacheKey()}_${count}_${this.clipIntersection}`;
   }
 }

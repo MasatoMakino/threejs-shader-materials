@@ -1,7 +1,9 @@
+import { Color } from "three";
+import { clamp, materialOpacity, select, smoothstep, vec4 } from "three/tsl";
+import type { MeshPhongMaterialParameters } from "three/webgpu";
 import { GridMaterial } from "../GridMaterial.js";
-import { HexGridChunk } from "../index.js";
-import { fragment } from "./HexDissolveMaterial.glsl.js";
-import { Color, ShaderMaterialParameters, UniformsUtils } from "three";
+import { gridMask, gridUV, hexCell, reversible } from "../tsl/grid.js";
+import { baseColor, materialUniform } from "../tsl/materialInput.js";
 
 /**
  * 六角形グリッドマテリアル
@@ -11,12 +13,7 @@ export class HexDissolveMaterial extends GridMaterial {
    * ディゾルブの進行度を指定する。
    * 1.0でディゾルブ完了となる。
    */
-  get progress(): number {
-    return this.uniforms.progress.value;
-  }
-  set progress(value: number) {
-    this.uniforms.progress.value = value;
-  }
+  progress: number = 0.0;
 
   /**
    * ディゾルブの開始ずれを指定する。
@@ -24,37 +21,24 @@ export class HexDissolveMaterial extends GridMaterial {
    * ex)
    * delay = 0.8の時、最後のグリッドはprogress = 0.8 ~ 1.0でディゾルブする。
    */
-  get delay(): number {
-    return this.uniforms.delay.value;
-  }
-  set delay(value: number) {
-    this.uniforms.delay.value = value;
-  }
+  delay: number = 0.8;
 
+  // NodeMaterial.copy() copies an "is" property only when it has a setter.
   get isAscending(): boolean {
-    return this.uniforms.isAscending.value;
+    return this._isAscending;
   }
   set isAscending(value: boolean) {
-    this.uniforms.isAscending.value = value;
+    this._isAscending = value;
   }
+  private _isAscending: boolean = true;
 
   /**
    * グリッド線の太さ
    * 0.0で線なし、0.5でグリッド面なしになる。
    */
-  get gridWeight(): number {
-    return this.uniforms.gridWeight.value;
-  }
-  set gridWeight(value: number) {
-    this.uniforms.gridWeight.value = value;
-  }
+  gridWeight: number = 0.0;
 
-  get gridEmissive(): Color {
-    return this.uniforms.gridEmissive.value;
-  }
-  set gridEmissive(value: Color) {
-    this.uniforms.gridEmissive.value = value;
-  }
+  gridEmissive: Color = new Color(0x000000);
 
   /**
    * ディゾルブ中に表示されるグローラインの太さ
@@ -63,33 +47,52 @@ export class HexDissolveMaterial extends GridMaterial {
    * 注意 : isReversed = true かつgridEmissiveWeightが2.0以下の場合、グロー線が消えなくなる。
    * 反転させる場合は、2.0以上を指定すること。
    */
-  get gridEmissiveWeight(): number {
-    return this.uniforms.gridEmissiveWeight.value;
-  }
-  set gridEmissiveWeight(value: number) {
-    this.uniforms.gridEmissiveWeight.value = value;
-  }
+  gridEmissiveWeight: number = 2.5;
 
-  constructor(parameters?: ShaderMaterialParameters) {
-    super(null, fragment, parameters);
-  }
+  constructor(parameters?: MeshPhongMaterialParameters) {
+    super(parameters);
 
-  protected initUniforms(): void {
-    this.uniforms = UniformsUtils.merge([
-      GridMaterial.getBasicUniforms(),
-      {
-        progress: { value: 0.0 },
-        delay: { value: 0.8 },
-        gridWeight: { value: 0.0 },
-        isAscending: { value: true },
-        gridEmissive: { value: new Color(0x000000) },
-        gridEmissiveWeight: { value: 2.5 },
-      },
-    ]);
-  }
+    const { edgeDistance, id } = hexCell(gridUV());
 
-  protected initChunks(): void {
-    super.initChunks();
-    HexGridChunk.registerChunk();
+    const division = materialUniform("division", "float");
+    const delay = materialUniform("delay", "float");
+    const startRate = select(
+      materialUniform("isAscending", "bool"),
+      division.sub(id.y).div(division),
+      id.y.div(division),
+    );
+    const cellProgress = clamp(
+      materialUniform("progress", "float")
+        .sub(startRate.mul(delay))
+        .div(delay.oneMinus()),
+      0.0,
+      1.0,
+    ).toVar();
+
+    const weight = clamp(
+      materialUniform("gridWeight", "float")
+        .add(cellProgress.div(2.0))
+        .add(gridMask(id).oneMinus()),
+      0.0,
+      1.0,
+    ).toVar();
+    const margin = clamp(weight.mul(0.33), 0.0, 0.02).toVar();
+    const gridLine = smoothstep(weight, weight.add(margin), edgeDistance);
+
+    const emissiveWeight = reversible(
+      cellProgress.div(2.0).mul(materialUniform("gridEmissiveWeight", "float")),
+    ).toVar();
+    const emissive = smoothstep(
+      emissiveWeight,
+      emissiveWeight.add(margin),
+      edgeDistance,
+    ).oneMinus();
+
+    const base = baseColor();
+    this.colorNode = vec4(
+      base.rgb.add(materialUniform("gridEmissive", "color").mul(emissive)),
+      base.a,
+    );
+    this.opacityNode = materialOpacity.mul(reversible(gridLine));
   }
 }

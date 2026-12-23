@@ -1,13 +1,7 @@
 import { ContourNodeMaterial } from "../esm/index.js";
-import { Common } from "./CommonWebGPU.js";
+import { Common } from "./Common.js";
 import { RAFTicker } from "@masatomakino/raf-ticker";
-import {
-  Fog,
-  Mesh,
-  PointLight,
-  PointLightHelper,
-  TorusGeometry,
-} from "three/webgpu";
+import { Fog, Mesh, PointLight, PointLightHelper, TorusGeometry } from "three";
 import GUI from "lil-gui";
 import { CommonGUI } from "./CommonGUI.js";
 
@@ -18,14 +12,14 @@ export class StudyContourMap {
 
     const scene = Common.initScene();
     scene.fog = new Fog(0x000000, 80, 160);
-    const light = Common.initLight(scene, Math.PI);
+    const light = Common.initLight(scene);
     const camera = Common.initCamera(scene, W, H);
-    const renderer = Common.initRenderer(W, H, 0x000000, true, true);
+    const renderer = Common.initRenderer(W, H);
     const control = Common.initControl(camera, renderer);
     Common.initHelper(scene);
     this.initObject(scene, light);
     RAFTicker.on("tick", (e) => {
-      renderer.renderAsync(scene, camera);
+      renderer.render(scene, camera);
     });
   }
 
@@ -41,6 +35,7 @@ export class StudyContourMap {
     const mat = new ContourNodeMaterial({
       opacity: 0.75,
       color: 0xff0000,
+      fog: scene.fog !== undefined,
     });
 
     const mesh = new Mesh(geo, mat);
@@ -51,23 +46,12 @@ export class StudyContourMap {
 
   initGUI(mat) {
     const gui = new GUI();
-    CommonGUI.initMaterialFolder(gui, mat, true);
-
-    const prop = {
-      scaleY: mat.scaleY.value,
-      smoothMin: mat.smoothMin.value,
-      smoothMax: mat.smoothMax.value,
-    };
-    const onUpdate = () => {
-      mat.scaleY.value = prop.scaleY;
-      mat.smoothMin.value = prop.smoothMin;
-      mat.smoothMax.value = prop.smoothMax;
-    };
+    CommonGUI.initMaterialFolder(gui, mat);
 
     const folder = gui.addFolder("ContourNodeMaterial");
-    folder.add(prop, "scaleY", 0.0, 4.0).onChange(onUpdate);
-    folder.add(prop, "smoothMin", 0.0, 1.0).onChange(onUpdate);
-    folder.add(prop, "smoothMax", 0.0, 1.0).onChange(onUpdate);
+    folder.add(mat, "scaleY", 0.0, 4.0);
+    folder.add(mat, "smoothMin", 0.0, 1.0);
+    folder.add(mat, "smoothMax", 0.0, 1.0);
   }
 }
 

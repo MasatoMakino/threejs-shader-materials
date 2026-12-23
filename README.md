@@ -40,6 +40,20 @@ const mesh = new Mesh(geo, mat);
 scene.add(mesh);
 ```
 
+### Renderer
+
+The materials are node materials that are written in TSL (Three.js Shading Language). `WebGPURenderer` renders them without additional setup.
+
+To render them with `WebGLRenderer`, set a `WebGLNodesHandler` on the renderer. It builds GLSL from the TSL nodes.
+
+```js
+import { WebGLRenderer } from "three";
+import { WebGLNodesHandler } from "three/examples/jsm/tsl/WebGLNodesHandler.js";
+
+const renderer = new WebGLRenderer();
+renderer.setNodesHandler(new WebGLNodesHandler());
+```
+
 ## License
 
 [MIT licensed](LICENSE).
