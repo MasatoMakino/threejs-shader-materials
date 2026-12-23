@@ -1,5 +1,8 @@
 minimumReleaseAge: 10080
 trustPolicy: no-downgrade
+trustPolicyExclude:
+  # Removal condition: a 6.21.x release with provenance exists, or the lockfile no longer contains 6.21.0.
+  - "undici-types@6.21.0"
 allowBuilds:
   edgedriver: false
   geckodriver: false
