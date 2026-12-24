@@ -37,6 +37,7 @@ export class Study {
       renderer.render(scene, camera);
     });
     this.initGUI(mat);
+    this.initDescription(W);
   }
 
   initObject(scene) {
@@ -63,6 +64,19 @@ export class Study {
     CommonGUI.initColorGUI(folder, mat);
     folder.add(mat, "opacity", 0.0, 1.0);
     folder.add(mat, "linewidth", 0.25, 8.0, 0.25);
+  }
+
+  initDescription(width) {
+    const description = document.createElement("div");
+    description.style.width = `${width}px`;
+    description.innerHTML = `
+      <p>The renderer has no antialias (<code>antialias: false</code>). From the initial camera position:</p>
+      <ul>
+        <li>Left: <code>LineSegments</code> with <code>LineBasicMaterial</code></li>
+        <li>Right: <code>LineSegments2</code> with <code>AnalyticLineMaterial</code></li>
+      </ul>
+    `;
+    document.body.appendChild(description);
   }
 }
 
