@@ -14,6 +14,8 @@ export default defineConfig({
       "three",
       "three/tsl",
       "three/webgpu",
+      "three/examples/jsm/lines/LineSegmentsGeometry.js",
+      "three/examples/jsm/lines/webgpu/LineSegments2.js",
       "three/examples/jsm/tsl/WebGLNodesHandler.js",
     ],
   },

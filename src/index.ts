@@ -5,6 +5,7 @@ export * from "./ShaderLineMaterial.js";
 
 export * from "./interfaces.js";
 
+export * from "./analyticLine/AnalyticLineMaterial.js";
 export * from "./contour/ContourMaterial.js";
 export * from "./contour/ContourNodeMaterial.js";
 export * from "./crossGrid/CrossGridMaterial.js";
