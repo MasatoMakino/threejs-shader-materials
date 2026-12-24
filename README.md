@@ -54,6 +54,30 @@ const renderer = new WebGLRenderer();
 renderer.setNodesHandler(new WebGLNodesHandler());
 ```
 
+### Thin lines
+
+`AnalyticLineMaterial` draws thin lines without gaps. It computes how much of each pixel the line covers, so the renderer does not need `antialias`. Without `antialias`, the renderer uses less GPU time and memory.
+
+```js
+import { AnalyticLineMaterial } from "@masatomakino/threejs-shader-materials";
+import { LineSegments2 } from "three/examples/jsm/lines/webgpu/LineSegments2.js";
+import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
+
+const renderer = new WebGLRenderer({ antialias: false });
+renderer.setNodesHandler(new WebGLNodesHandler());
+
+const geo = new LineSegmentsGeometry().fromEdgesGeometry(
+  new EdgesGeometry(new BoxGeometry(10, 10, 10)),
+);
+const mat = new AnalyticLineMaterial({ color: 0xffffff, linewidth: 1 });
+scene.add(new LineSegments2(geo, mat));
+```
+
+- The unit of `linewidth` is the CSS pixel. The value can be less than 1.
+- The edges of meshes stay aliased when `antialias` is `false`.
+- The material is transparent and does not write depth. To draw a line behind a transparent mesh, set `renderOrder`.
+- The type of `LineSegments2` accepts only `Line2NodeMaterial`. In TypeScript, cast the material.
+
 ## License
 
 [MIT licensed](LICENSE).
